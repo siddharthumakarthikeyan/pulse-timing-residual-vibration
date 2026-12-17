@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<!--
+  Project page for the manuscript. To update after acceptance:
+  1. Header: replace "Manuscript under review, 2026" with the journal reference.
+  2. Link row: turn the Paper and Code items into <a class="btn" href="..."> links.
+  3. BibTeX: replace the @unpublished entry with the published @article entry.
+  4. Optional: add og:url and og:image meta tags with the absolute URLs of the deployed page.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse timing for residual vibration control of a flexible strip carried by a robot manipulator</title>
+<meta name="description" content="Simulation study of where to place a small joint pulse within a fixed-duration robot transfer of a flexible strip, with a comparison against ZV and ZVD input shaping.">
+<meta name="keywords" content="flexible payload transport, residual vibration, output reachability, input shaping, pulse timing, robot manipulators">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulse timing for residual vibration control of a flexible strip carried by a robot manipulator">
+<meta property="og:description" content="Simulation study of where to place a small joint pulse within a fixed-duration robot transfer of a flexible strip, with a comparison against ZV and ZVD input shaping.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23236487'/%3E%3Cpath d='M4 22h11c3 0 3.5-12 6.5-12s3 12 5 12h1.5' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centred column in the usual academic project-page format. Figures run to 60rem, prose to 46rem.
+   Light theme only, because the paper's figures are drawn on white. Accent colours are the two pulse colours of the figures. */
+:root{--ink:#1f2933;--ink-soft:#52606d;--paper:#ffffff;--band:#f4f6f8;--line:#d5dbe1;--late:#236487;--centred:#b2532b;
+  --display:"Google Sans","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--late);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--late);outline-offset:3px;border-radius:3px}
+.wrap{max-width:60rem;margin-inline:auto;padding-inline:1.25rem}
+.prose{max-width:46rem;margin-inline:auto}
+section{padding-block:2.75rem}
+h2{font:500 1.75rem/1.2 var(--display);text-align:center;text-wrap:balance;margin:0 0 1.5rem}
+h3{font:500 1.2rem/1.3 var(--display);text-wrap:balance;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+figure{margin:0}
+figcaption{max-width:46rem;margin:.9rem auto 0;font-size:.925rem;line-height:1.55;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding-block:3.5rem 1.5rem;text-align:center}
+.hero h1{max-width:56rem;margin:0 auto 1.5rem;font:700 clamp(1.55rem,1.05rem + 2.3vw,2.4rem)/1.16 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.hero h1 span{display:block;margin-top:.55rem;font-weight:400;font-size:.68em;line-height:1.3;letter-spacing:0;color:var(--ink-soft)}
+.authors,.affils,.links{display:flex;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
+.authors{gap:.2rem 2rem;font:400 1.25rem/1.4 var(--display)}
+.authors a{text-decoration:none}
+.authors a:hover{text-decoration:underline}
+.affils{gap:.1rem 1.75rem;margin-top:.7rem;font-size:1rem;line-height:1.5;color:var(--ink-soft)}
+.hero sup{font-size:.7em;line-height:0}
+.note{margin:.5rem 0 0;font-size:.9rem;color:var(--ink-soft)}
+.venue{margin:1.1rem 0 0;font:500 1.0625rem/1.4 var(--display)}
+.links{gap:.65rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.25rem;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:500 1rem/1.2 var(--display);text-decoration:none}
+a.btn:hover{background:#000;border-color:#000}
+.btn svg{flex:none;width:1.15em;height:1.15em}
+.btn.pending{border:1px dashed #8b97a3;background:transparent;color:var(--ink-soft);cursor:default}
+.btn.pending small{font:400 .875rem/1.2 var(--body)}
+
+.teaser{padding-block:1.5rem 2.5rem}
+.teaser .lead{max-width:46rem;margin:1.5rem auto 0;font-size:1.15rem;line-height:1.55;text-align:center;text-wrap:balance}
+.teaser figcaption{text-align:center}
+
+.abstract{padding-top:1.5rem}
+.abstract p{text-align:justify;hyphens:auto}
+.abstract .brief{padding:1rem 1.25rem;border-left:3px solid var(--late);background:var(--band);text-align:left;hyphens:manual}
+@media (max-width:40rem){.abstract p{text-align:left;hyphens:manual}}
+
+.band{background:var(--band)}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem}
+.findings p{margin:0;font-size:1rem;line-height:1.6}
+@media (max-width:52rem){.findings{grid-template-columns:minmax(0,1fr);gap:1.6rem;max-width:46rem;margin-inline:auto}}
+
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14rem);gap:3rem;align-items:start;max-width:54rem;margin-inline:auto}
+.setup dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem 1.5rem;margin:1.25rem 0 0;font-size:1rem;line-height:1.55}
+.setup dt{font-weight:600}
+.setup dd{margin:0}
+.setup figcaption{margin-top:.6rem;font-size:.85rem}
+@media (max-width:46rem){.setup{grid-template-columns:minmax(0,1fr);gap:2rem}.setup figure{max-width:14rem;margin-inline:auto}.setup dl{grid-template-columns:minmax(0,1fr);gap:0}.setup dd{margin-bottom:.7rem}}
+
+#results{padding-top:1rem}
+.result{margin-top:3rem}
+.result:first-of-type{margin-top:0}
+.result h3{margin-bottom:.6rem;font-size:1.3rem;text-align:center}
+.result>p{max-width:46rem;margin:0 auto 1.4rem;text-align:center;text-wrap:pretty}
+.table-wrap{max-width:52rem;margin:2.25rem auto 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;border-block:2px solid var(--ink);font-size:.95rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.result .table-note{max-width:52rem;margin:2.25rem auto .8rem;font-size:.925rem;line-height:1.55;color:var(--ink-soft);text-align:left}
+.table-note strong{color:var(--ink)}
+.table-note+.table-wrap{margin-top:0}
+th,td{padding:.5rem .8rem;text-align:right;vertical-align:bottom}
+thead th{font-weight:600;border-bottom:1px solid var(--ink)}
+thead .group th{border-bottom:0;padding-bottom:0}
+thead .group th[colspan]{text-align:center}
+tbody th{font-weight:400}
+tr>:first-child{padding-left:0;text-align:left}
+tr>:last-child{padding-right:0}
+.num{min-width:40rem}
+
+.rule td,.rule th{text-align:left;vertical-align:top}
+.rule tbody tr+tr>*{border-top:1px solid var(--line)}
+.rule{min-width:38rem}
+#selection .table-wrap{margin-top:0}
+.rule th:first-child,.rule td:first-child{width:31%}
+.rule th:nth-child(2),.rule td:nth-child(2){width:30%}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;max-width:54rem;margin-inline:auto}
+.notes h2{margin-bottom:.9rem;font-size:1.45rem;text-align:left}
+.notes p{margin:0;font-size:1rem;line-height:1.6}
+@media (max-width:46rem){.notes{grid-template-columns:minmax(0,1fr);gap:2rem}}
+
+.bibtex{padding-top:1rem}
+.bibtex .box{position:relative;max-width:54rem;margin-inline:auto}
+.bibtex pre{margin:0;padding:1.1rem 1.25rem;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--band);font:400 .875rem/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.bibtex button{display:block;min-height:2.5rem;margin:.75rem 0 0 auto;padding:.4rem 1.1rem;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:500 .925rem/1.2 var(--display);cursor:pointer}
+.bibtex button:hover{background:var(--ink);color:#fff}
+@media (max-width:40rem){.bibtex pre{padding:1rem;font-size:.78rem}}
+
+footer{padding-block:2rem 3rem;border-top:1px solid var(--line);background:var(--band);text-align:center;font-size:.9rem;line-height:1.6;color:var(--ink-soft)}
+footer p{max-width:46rem;margin:0 auto}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Pulse timing for residual vibration control of a flexible strip carried by a robot manipulator: <span>effort, optimality and comparison with input shaping</span></h1>
+    <ul class="authors">
+      <li><a href="https://github.com/siddharthumakarthikeyan">Siddharth Umakarthikeyan</a><sup>1,*</sup></li>
+      <li>Priyadharshini S<sup>2</sup></li>
+    </ul>
+    <ul class="affils">
+      <li><sup>1</sup>School of Mechanical Engineering, SASTRA Deemed to be University, Thanjavur, Tamil Nadu, India</li>
+      <li><sup>2</sup>School of Computer Science, Saveetha Engineering College, Chennai, India</li>
+    </ul>
+    <p class="note"><sup>*</sup>Corresponding author</p>
+    <p class="venue">Manuscript under review, 2026</p>
+    <ul class="links">
+      <li><span class="btn pending">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        Paper <small>under review</small></span></li>
+      <li><span class="btn pending">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+        Code <small>available after acceptance</small></span></li>
+      <li><a class="btn" href="#results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4 3 2.5L19 8"/></svg>
+        Results</a></li>
+      <li><a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4C7 4 6 5 6 7v2c0 1.6-1 3-2 3 1 0 2 1.4 2 3v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.6 1 3 2 3-1 0-2 1.4-2 3v2c0 2-1 3-3 3"/></svg>
+        BibTeX</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="teaser" aria-label="Overview">
+  <div class="wrap">
+    <figure>
+      <img src="static/images/fig1-system-and-pulse-timing.png" width="1728" height="930" alt="Three-panel schematic. Panel a: side view of the robot arm holding the strip at its clamp, with the strip axis d and the transverse axis n. Panel b: the first two bending mode shapes of the clamped strip. Panel c: two pulse envelopes over the transfer, a centred envelope that peaks at half the duration and a late envelope that peaks at 25/28 of the duration.">
+      <p class="lead">A six-joint robot carries a 1.15&nbsp;m flexible strip through a fixed-duration transfer. A small joint pulse that preserves the endpoints is placed either at the middle of the transfer or near its end, and both placements are compared with input shaping at equal duration.</p>
+      <figcaption>(a) Robot joint centres and clamp frame projected onto the strip&rsquo;s bending plane at mid-transfer. (b) First two clamped-free bending shapes. (c) Unit-peak pulse envelopes with maxima at 0.5<var>T</var> and 25<var>T</var>/28.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="abstract" id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <div class="prose">
+      <p class="brief"><strong>In brief.</strong> Across 36 simulated transfers, a pulse placed late in the transfer produced a median 1.85 times the second-mode change of a centred pulse for the same RMS joint acceleration. For cancelling the first-mode residual, late placement gave no consistent advantage. A centred pulse suits a fixed-duration transfer with well-identified poles, and a zero-vibration-derivative (ZVD) shaper suits uncertain poles when the transfer can be retimed.</p>
+      <p>A robot carrying a flexible strip can reach its final pose while the strip continues to vibrate. We compare joint pulses applied near the middle and near the end of a fixed-duration transfer. The transfers last 1.5&ndash;1.8&nbsp;s, several times the 0.44&nbsp;s decay time of the second bending mode. A prescribed second-mode increment measures command authority. Across 36 simulated transfers, late placement increased the worst-direction gain per unit root-mean-square (RMS) acceleration by a median factor of 1.85. It recovered three quarters of the unrestricted RMS gain, compared with two fifths for centred pulses. Peak acceleration at equal output was similar. A single-mode formula predicted the median gain ratio at each duration to within 3.7%. For the tested durations, the second-mode advantage reversed below about 1% damping. The first mode lay below this crossover, and late placement gave no consistent cancellation advantage. With gravity included in both design and replay, centred pulses left a median first-mode amplitude of 0.0006&nbsp;mm against 0.0400&nbsp;mm for a zero-vibration-derivative shaper. Omitting gravity from the pulse design raised its residual to 0.0262&nbsp;mm. At the &plusmn;5% detuning corners the shaper left the smaller median residual with or without gravity. Its median peak acceleration was 36% higher than the quintic peak.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="findings">
+  <div class="wrap">
+    <h2>Main findings</h2>
+    <div class="findings">
+      <div>
+        <h3>Late placement raises second-mode gain</h3>
+        <p>Per unit RMS joint acceleration, the late pulse family produced 1.40 to 2.23 times the worst-direction second-mode change of the centred family, with a paired median of 1.85. Late pulses recovered a median 75.1% of the unrestricted RMS gain, compared with 40.0% for centred pulses.</p>
+      </div>
+      <div>
+        <h3>A single-mode formula predicts the median gain ratio</h3>
+        <p>The formula predicted the median late/centred gain ratio at each transfer duration to within 3.7%. Its dependence on modal decay and cycle count explains why late placement helps the rapidly decaying second mode. The advantage reverses below a damping ratio of 0.94 to 1.15%, depending on duration, which is below the 2.4% assumed here.</p>
+      </div>
+      <div>
+        <h3>The choice for cancellation depends on pole knowledge</h3>
+        <p>With gravity in both design and replay, centred pulses left a median first-mode amplitude of 0.0006&nbsp;mm at nominal poles, against 0.0400&nbsp;mm for a ZVD shaper, and essentially preserved the quintic&rsquo;s peak acceleration. At the &plusmn;5% detuning corners the shaper left the smaller median residual, with a median peak acceleration 36% higher than the quintic peak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>Simulation set-up</h2>
+    <div class="setup">
+      <div>
+        <p>All results are simulations. The strip is a uniform clamped-free Euler&ndash;Bernoulli beam whose root follows the prescribed flange motion of a six-joint Doosan M1013. Bending is linear with prescribed modal damping. The material constants and damping ratios are nominal values and were not fitted to a physical specimen.</p>
+        <dl>
+          <dt>Strip</dt>
+          <dd>1.15&nbsp;m span, 25&nbsp;&times;&nbsp;3&nbsp;mm section, 1,600&nbsp;kg/m<sup>3</sup>, 70&nbsp;GPa effective modulus</dd>
+          <dt>Bending modes</dt>
+          <dd>2.424, 15.190 and 42.531&nbsp;Hz, with damping ratios 0.018, 0.024 and 0.030</dd>
+          <dt>Transfers</dt>
+          <dd>36 quintic transfers that start from rest (12 primary, 24 replication), lasting 1.50, 1.65 or 1.80&nbsp;s</dd>
+          <dt>Joint limits</dt>
+          <dd>1.2&nbsp;rad/s and 3.0&nbsp;rad/s<sup>2</sup> per joint, set as study constraints</dd>
+          <dt>Commands</dt>
+          <dd>Unmodified quintic, centred pulse (envelope maximum at <var>T</var>/2), late pulse (maximum at 25<var>T</var>/28), and ZV and ZVD shapers at equal duration</dd>
+          <dt>Replay</dt>
+          <dd>Second implementation with a 32-element finite-element beam and five retained modes, replayed at 800&nbsp;Hz</dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="static/images/fig2-p01-start-and-stop.png" width="767" height="1388" alt="Rendering of the robot holding the strip at the start pose in orange and at the stop pose in blue, with a dotted arc tracing the strip tip and a 0.25 m scale bar.">
+        <figcaption>Start (orange) and stop (blue) of transfer P01. The dotted line traces the undeformed strip tip. Rendering by the authors from M1013 link meshes, &copy; 2024 Doosan Robotics Inc.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+
+    <div class="result">
+      <h3>Second-mode gain of the pulse families</h3>
+      <p>The formula gives one prediction per transfer duration: 1.73, 1.91 and 2.11 at 1.50, 1.65 and 1.80&nbsp;s. The corresponding medians for the moving robot were 1.70, 1.85 and 2.09.</p>
+      <figure>
+        <img src="static/images/fig3-gain-formula-vs-robot.png" width="1823" height="927" alt="Left: scatter plot of the late/centred gain ratio from the six-joint computation against the single-mode formula for 36 transfers, in three vertical groups close to the equality line. Right: joint 2 acceleration waveforms on transfer P01 for the centred, late and optimal commands, with RMS values of 0.0896, 0.0637 and 0.0466 rad/s2.">
+        <figcaption>(a) Predicted and computed late/centred second-mode gain ratios for all 36 transfers. The dotted line denotes equality, and each vertical group shares a duration. (b&ndash;d) Joint acceleration perturbation on transfer P01 for the same real 0.1&nbsp;mm target with the centred, late and discrete optimal commands. RMS values include all six joints.</figcaption>
+      </figure>
+    </div>
+
+    <div class="result">
+      <h3>First-mode cancellation and comparison with input shaping</h3>
+      <p>In the frequency sweep at fixed damping, centred pulses had a lower median residual fraction than ZVD for frequency errors between approximately &minus;0.221% and +0.192%.</p>
+      <figure>
+        <img src="static/images/fig6-cancellation-vs-shaping.png" width="1767" height="638" alt="Three panels. Residual fraction against frequency error for centred pulses, late pulses, ZV and ZVD, over the full sweep of plus or minus 5% and near nominal frequency, and the peak acceleration of each command relative to the quintic.">
+        <figcaption>First-mode cancellation at equal duration, inertial forcing only. (a) Median paired terminal residual fraction at fixed damping across all 36 transfers. (b) The same curves near nominal frequency. (c) Median and range of total peak acceleration relative to the quintic.</figcaption>
+      </figure>
+      <p class="table-note" id="cancellation-note"><strong>First-mode cancellation on 36 transfers with transverse gravity included.</strong> Entries are median terminal amplitudes. Each command was designed at nominal poles, with gravity in the pulse design, and replayed unchanged at a low corner (all frequencies scaled by 0.95 and all damping ratios by 0.75) and a high corner (1.05 and 1.25). RMS is the median RMS acceleration departure from the quintic. Peak is the median paired ratio of total peak acceleration to the quintic peak.</p>
+      <div class="table-wrap" role="region" aria-label="First-mode cancellation table" tabindex="0">
+        <table class="num" aria-describedby="cancellation-note">
+          <thead>
+            <tr class="group"><td></td><th colspan="3" scope="colgroup">Terminal amplitude (mm)</th><th colspan="2" scope="colgroup">Command cost</th></tr>
+            <tr><th scope="col">Command</th><th scope="col">Nominal</th><th scope="col">Low corner</th><th scope="col">High corner</th><th scope="col">RMS (rad/s<sup>2</sup>)</th><th scope="col">Peak</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Unmodified quintic</th><td>1.786</td><td>1.898</td><td>1.498</td><td>0.0000</td><td>1.000</td></tr>
+            <tr><th scope="row">Centred pulse</th><td>0.00060</td><td>1.126</td><td>0.833</td><td>0.0132</td><td>1.000</td></tr>
+            <tr><th scope="row">Late pulse</th><td>0.00053</td><td>1.152</td><td>0.959</td><td>0.0298</td><td>1.024</td></tr>
+            <tr><th scope="row">ZV shaper</th><td>0.0226</td><td>0.237</td><td>0.148</td><td>0.1704</td><td>1.189</td></tr>
+            <tr><th scope="row">ZVD shaper</th><td>0.0400</td><td>0.0645</td><td>0.0396</td><td>0.3156</td><td>1.355</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="result">
+      <h3>Tip displacement after the stop</h3>
+      <figure>
+        <img src="static/images/fig8-tip-displacement.png" width="1782" height="976" alt="Four panels of tip displacement over 2.5 s after the stop for the quintic and the four corrected commands, at nominal parameters and at the low detuned corner. The lower panels show the corrected traces alone on expanded scales.">
+        <figcaption>Simulated weak-axis tip displacement after stopping on transfer P01, inertial forcing only. (a, b) Unmodified and four corrected trajectories at nominal parameters and at the low detuned corner. (c, d) Corrected traces alone, with the vertical scale expanded separately in each panel.</figcaption>
+      </figure>
+    </div>
+
+    <div class="result" id="sensitivity">
+      <h3>Sensitivity to strip properties and transfer duration</h3>
+      <p>The comparison was repeated over second-mode frequency and damping ratio. In a separate 20&deg; single-joint transfer, the centred cancelling pulse reached the 3&nbsp;rad/s<sup>2</sup> acceleration limit at 0.790&nbsp;s, the quintic at 0.820&nbsp;s and ZVD at 0.939&nbsp;s.</p>
+      <figure>
+        <img src="static/images/fig9-strip-and-duration.png" width="1878" height="1394" alt="Four panels. Panel a: colour map of the late/centred gain ratio against second-mode frequency and damping, with the equal-gain contour. Panel b: six-joint gain checks at four parameter pairs. Panel c: residual fraction of a frozen centred pulse against first-mode cycles per transfer at the two detuned corners. Panel d: peak acceleration against transfer duration for the quintic, ZV, ZVD and the centred cancelling pulse.">
+        <figcaption>(a) Late/centred gain per unit RMS acceleration from the envelope formula at 1.65&nbsp;s, with equal gain on the white contour. Circles mark the four robot-model checks and triangles mark published mode-two measurements. (b) Six-joint medians, full ranges and formula predictions. (c) Paired residual fraction for a single forced oscillator at each detuned corner. (d) Peak joint acceleration for the 20&deg; quintic, its centred cancelling pulse and both equal-duration shapers.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="selection">
+  <div class="wrap">
+    <h2 id="selection-title">Selection rule for a fixed-duration transfer</h2>
+    <div class="table-wrap" role="region" aria-labelledby="selection-title" tabindex="0">
+      <table class="rule">
+        <thead>
+          <tr><th scope="col">Situation</th><th scope="col">Candidate command</th><th scope="col">Check before selection</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Prescribed terminal change, rapid modal decay, RMS bound active</td><td>Late pulse near the broad gain maximum</td><td>Formula at actual decay and cycle count, then worst-direction vector error on the moving model</td></tr>
+          <tr><td>Peak or position resolution limits the command</td><td>Family with the larger usable gain at its feasible radius</td><td>Total peak on each joint and replay of the rounded absolute command</td></tr>
+          <tr><td>Measured first-mode residual, well-identified pole, fixed reference</td><td>Centred pulse fitted to the measured residual</td><td>Cancellation on the actual reference and proximity to the measured crossover</td></tr>
+          <tr><td>Fixed duration, transfer near the joint acceleration limit</td><td>Centred cancelling pulse if equal-duration ZVD exceeds the limit</td><td>Peak of the combined command on each joint and residual over the expected frequency range (<a href="#sensitivity">sensitivity figure</a>, panel d)</td></tr>
+          <tr><td>Pole uncertainty and freedom to retime</td><td>Equal-duration ZVD; ZV if its smaller peak meets the residual requirement</td><td>Post-stop residual over the expected pole range and peak acceleration after seed compression</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="notes">
+      <div>
+        <h2>Scope and limitations</h2>
+        <p>All results are simulations of linear bending under prescribed base motion. The strip properties and damping ratios are nominal, and the model includes no measured actuator response. A future hardware test should record a tip ringdown on the clamped specimen, fit the frequencies and damping ratios of both bending modes, and measure joint tracking before pulses and shapers are compared on the same measured residual.</p>
+      </div>
+      <div id="code">
+        <h2>Code and data</h2>
+        <p>The code will be available after acceptance. The release will contain the simulation inputs, random seeds, Python scripts and per-transfer outputs, and it will be linked from this page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bibtex" id="bibtex">
+  <div class="wrap">
+    <h2>BibTeX</h2>
+    <div class="box">
+<pre><code id="bibtex-entry">@unpublished{umakarthikeyan2026pulse,
+  title  = {Pulse timing for residual vibration control of a flexible strip carried by a robot manipulator: effort, optimality and comparison with input shaping},
+  author = {Umakarthikeyan, Siddharth and {Priyadharshini S}},
+  year   = {2026},
+  note   = {Manuscript under review}
+}</code></pre>
+      <button type="button" id="copy-bibtex" aria-live="polite">Copy BibTeX</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Siddharth Umakarthikeyan and Priyadharshini S. Figures are from the manuscript.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var button = document.getElementById('copy-bibtex');
+  var entry = document.getElementById('bibtex-entry');
+  if (!button || !entry) return;
+  var label = button.textContent;
+  function report(text) {
+    button.textContent = text;
+    setTimeout(function () { button.textContent = label; }, 2500);
+  }
+  function selectEntry() {
+    var range = document.createRange();
+    range.selectNodeContents(entry);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+    report(copied ? 'Copied' : 'Entry selected. Copy it with Ctrl+C or Cmd+C');
+  }
+  button.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(entry.textContent).then(function () { report('Copied'); }, selectEntry);
+    } else {
+      selectEntry();
+    }
+  });
+})();
+</script>
+</body>
+</html>
